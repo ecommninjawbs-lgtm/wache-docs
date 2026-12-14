@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wache theme guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1216);--ink:light-dark(#2b1b22,#f6e9ee);--soft:light-dark(#6b5560,#cdb8c1);--blush:light-dark(#fbeef2,#26181e);--rose:light-dark(#b4405f,#f2a9be);--line:light-dark(#efd9e1,#3a2a31);--plum:light-dark(#2b1b22,#120c0f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:500;line-height:1.1;margin:0}
+h1{font-size:clamp(36px,6vw,56px)}
+h2{font-size:clamp(28px,4vw,38px);margin-bottom:14px}
+h3{font-size:21px;margin:26px 0 8px}
+p,li{max-width:70ch}
+a{color:var(--rose)}
+code{font:14px/1.4 ui-monospace,Consolas,monospace;background:var(--blush);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+header.hero{background:var(--blush)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero p.lead{font-size:18px;color:var(--soft);margin:14px 0 22px}
+.hero svg{width:100%;max-width:360px;height:auto;justify-self:center}
+.meta{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;color:var(--soft);margin:0;padding:0;list-style:none}
+.meta b{color:var(--ink);font-weight:600}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:6px;padding:10px max(5vw,16px);max-width:1100px;margin:0 auto;overflow-x:auto}
+nav.toc a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:999px;min-height:36px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--blush);outline:none}
+section{border-bottom:1px solid var(--line)}
+section:nth-of-type(even){background:var(--blush)}
+.steps{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.steps li{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.steps li b{display:block;color:var(--rose);font-size:13px;margin-bottom:4px}
+.grid{display:grid;gap:10px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:10px}
+.grid div{padding:12px 0;border-top:1px solid var(--line)}
+.grid div b{display:block}
+.grid div span{color:var(--soft);font-size:15px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:10px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+.note{border-left:3px solid var(--rose);padding:10px 16px;background:var(--bg);border-radius:0 10px 10px 0;margin:16px 0;max-width:75ch}
+details{border-top:1px solid var(--line);padding:12px 0;max-width:80ch}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+footer{background:var(--plum);color:#f6e9ee}
+footer a{color:#f2a9be}
+footer .wrap{display:grid;gap:8px}
+.blank{border-bottom:1px dashed currentColor;opacity:.85}
+@media(max-width:720px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-width:220px;order:-1}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="hero band">
+  <div class="wrap">
+    <div>
+      <h1>Wache theme guide</h1>
+      <p class="lead">Everything you need to set up, customise and run your store with the Wache theme. Start with the five steps below, then jump to any part of the store from the links.</p>
+      <ul class="meta">
+        <li><b>Theme</b> Wache</li>
+        <li><b>Version</b> 1.0.0</li>
+        <li><b>Made by</b> Webblaze</li>
+        <li><b>Works with</b> Online Store 2.0</li>
+      </ul>
+    </div>
+    <svg viewBox="0 0 320 360" role="img" aria-label="Drawing of a serum dropper bottle">
+      <ellipse cx="160" cy="338" rx="96" ry="12" fill="var(--line)"/>
+      <rect x="138" y="34" width="44" height="60" rx="14" fill="var(--plum)"/>
+      <rect x="146" y="40" width="8" height="48" rx="4" fill="#ffffff" opacity=".18"/>
+      <rect x="128" y="88" width="64" height="26" rx="6" fill="#c9a26b"/>
+      <rect x="132" y="92" width="10" height="18" rx="3" fill="#ffffff" opacity=".35"/>
+      <path d="M118 114h84c14 0 24 10 24 24v172c0 14-10 24-24 24h-84c-14 0-24-10-24-24V138c0-14 10-24 24-24z" fill="#e7a3b6"/>
+      <path d="M118 114h84c14 0 24 10 24 24v172c0 14-10 24-24 24h-84c-14 0-24-10-24-24V138c0-14 10-24 24-24z" fill="url(#g)"/>
+      <path d="M186 114h16c14 0 24 10 24 24v172c0 14-10 24-24 24h-16z" fill="#b4405f" opacity=".28"/>
+      <rect x="104" y="128" width="9" height="160" rx="4.5" fill="#ffffff" opacity=".45"/>
+      <rect x="112" y="190" width="96" height="88" rx="8" fill="#fffafb"/>
+      <text x="160" y="226" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="22" fill="#2b1b22">Wache</text>
+      <rect x="132" y="240" width="56" height="3" rx="1.5" fill="#b4405f"/>
+      <rect x="128" y="252" width="64" height="3" rx="1.5" fill="#d9c3cb"/>
+      <rect x="138" y="262" width="44" height="3" rx="1.5" fill="#d9c3cb"/>
+      <defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f6c9d6" stop-opacity=".9"/><stop offset="1" stop-color="#b4405f" stop-opacity=".35"/></linearGradient></defs>
+    </svg>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections of this guide">
+  <div class="scroll">
+    <a href="#start">Getting started</a>
+    <a href="#settings">Theme settings</a>
+    <a href="#header">Header and menus</a>
+    <a href="#home">Homepage sections</a>
+    <a href="#product">Product page</a>
+    <a href="#collection">Collections and search</a>
+    <a href="#cart">Cart</a>
+    <a href="#dark">Dark mode</a>
+    <a href="#apps">Apps</a>
+    <a href="#speed">Speed and accessibility</a>
+    <a href="#help">Troubleshooting</a>
+    <a href="#support">Support</a>
+  </div>
+</nav>
+
+<main>
+<section id="start" class="band"><div class="wrap">
+  <h2>Getting started</h2>
+  <p>Wache is built for beauty and skincare brands, and works for any store that wants a calm, premium look. Every section and setting is edited in the Shopify theme editor; you never need to touch code.</p>
+  <ol class="steps">
+    <li><b>Step 1</b>Add the theme: <em>Online Store › Themes › Add theme</em>, then publish it when you are ready.</li>
+    <li><b>Step 2</b>Open <em>Customize</em> and set your logo, colours and fonts under <em>Theme settings</em> (the brush icon).</li>
+    <li><b>Step 3</b>Create your menus in <em>Online Store › Navigation</em> and choose them in the Header and Footer sections.</li>
+    <li><b>Step 4</b>Add your own photos to each homepage section. Sections with no photo show a placeholder until you pick one.</li>
+    <li><b>Step 5</b>Check the product, collection and cart pages using the page selector at the top of the editor.</li>
+  </ol>
+  <p class="note">Shopify allows up to 25 sections on one page (hidden ones count too) and 50 blocks in one section. If a page stops saving, remove a section you are not using.</p>
+</div></section>
+
+<section id="settings" class="band"><div class="wrap">
+  <h2>Theme settings</h2>
+  <p>Theme settings change the whole store. Open them from the brush icon in the theme editor.</p>
+  <div class="grid">
+    <div><b>Logo and favicon</b><span>Logo, logo width, a dark version of the logo for dark mode, and the browser tab icon.</span></div>
+    <div><b>Colors</b><span>Colour schemes used by every section. Each section lets you pick one of these schemes.</span></div>
+    <div><b>Dark mode</b><span>Turn dark mode on, choose the default (light, dark or follow the visitor's device) and set the dark palette.</span></div>
+    <div><b>Typography</b><span>Heading and body fonts from Shopify's font library, heading size and letter case.</span></div>
+    <div><b>Layout</b><span>Page width and spacing between sections.</span></div>
+    <div><b>Buttons and inputs</b><span>Corner radius and borders of buttons and form fields.</span></div>
+    <div><b>Media and cards</b><span>Product card style, image ratio, hover effect, vendor, colour swatches, rating and quick buy.</span></div>
+    <div><b>Color swatches</b><span>Name up to 12 colours (plus more, one per line) so colour options show as round swatches.</span></div>
+    <div><b>Badges</b><span>Sale, Sold out and New badges: position, colours and how long a product counts as new.</span></div>
+    <div><b>Animations</b><span>Scroll reveals, smooth scrolling, parallax, page transitions and the small luxury effects. Each can be turned off.</span></div>
+    <div><b>Cart</b><span>Drawer or page, free shipping bar, gift wrap, free gift, free samples and recommendations. See <a href="#cart">Cart</a>.</span></div>
+    <div><b>Search behavior</b><span>Search suggestions, vendor and price in results, and recent searches.</span></div>
+    <div><b>Social media</b><span>Links to your social profiles, shown in the footer and on blog posts.</span></div>
+    <div><b>Currency and language</b><span>Show currency codes and country flags in the selectors.</span></div>
+  </div>
+</div></section>
+
+<section id="header" class="band"><div class="wrap">
+  <h2>Header and menus</h2>
+  <p>The <strong>Header</strong> section holds the menu, logo, search, account and cart icons. Pick your main menu in its <em>Menu</em> setting.</p>
+  <h3>Desktop layout and submenus</h3>
+  <p>Choose a dropdown or a full-width mega menu under <em>Desktop layout</em>. <em>Open submenus on hover</em> opens them without a click. On phones, <em>Submenu style on phones</em> switches between an accordion and a sliding panel.</p>
+  <h3>Mega menu with collection images</h3>
+  <p>Add a <strong>Mega menu</strong> block to the Header section to show collection image cards and up to two promotion images.</p>
+  <ol>
+    <li>In <em>Menu item</em>, type the exact name of the menu link it belongs to (for example <code>Shop</code>).</li>
+    <li>In <em>Online Store › Navigation</em>, leave that menu link <strong>without sub-items</strong>. The mega menu then fills it with collections. A link that has sub-items shows those sub-items as text columns instead.</li>
+    <li>Pick collections, or turn on <em>Show all collections automatically</em>, and keep <em>Show collection images</em> on.</li>
+  </ol>
+  <p class="note">Card images come from the collection image. A collection with no image uses its first product's photo. Empty collections are left out.</p>
+  <h3>Announcement bar</h3>
+  <p>Add <em>Announcement</em> blocks for rotating messages, or a <em>Countdown</em> block for a sale with an end date.</p>
+  <h3>Transparent header, selectors and account</h3>
+  <p>The <em>Transparent header</em> sits over the first section on the homepage, with its own logo and colour scheme. You can also show the country/region and language selectors, the light/dark switch and the account icon. <em>Customer account menu</em> sets the links shown in the account sheet.</p>
+</div></section>
+
+<section id="home" class="band"><div class="wrap">
+  <h2>Homepage sections</h2>
+  <p>Add sections with <em>Add section</em> in the editor. All of them can also be used on other pages.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Type</th><th>Sections</th></tr></thead>
+    <tbody>
+      <tr><td>Heroes and banners</td><td>Glow hero, Slideshow, Image banner, Video hero, Animated hero, Showcase hero, Split banner, Countdown banner, Parallax scene</td></tr>
+      <tr><td>Products and collections</td><td>Featured collection, Collection tabs, Collection list, Featured product, Product bundle, Build your box, Hanging rail, Shop the look, 3D product on scroll, Floating product showcase, Recently viewed, Related products</td></tr>
+      <tr><td>Skincare stories</td><td>Routine builder, Serum fill, Ingredient spotlight, Before and after, Results timeline, Gift finder quiz, Comparison table</td></tr>
+      <tr><td>Scroll and motion</td><td>Sticky story, Stacking cards, Horizontal scroll gallery, Cinematic scroll, Burst image reveal, Scrolling text, Statement with images, Animated stats, Expanding panels, Hover image list, 3D card carousel</td></tr>
+      <tr><td>Trust and social</td><td>Review wall, Testimonials, Shoppable video reels, Instagram / UGC gallery, Story highlights, Logo list, Recent purchases popup</td></tr>
+      <tr><td>Content</td><td>Image with text, Rich text, Multicolumn, Icon bar, Bento grid, Lookbook gallery, Timeline, FAQ, Blog posts, Video, Store locator, Contact form, Email signup, Newsletter popup, Custom Liquid, Apps</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Videos</h3>
+  <p>Video settings take a video uploaded to <em>Content › Files</em>. Keep hero videos short (under about 10 MB) so the page stays fast. The photo shows until the video has loaded, and on slow connections.</p>
+  <h3>Recent purchases popup</h3>
+  <p>The popup shows only the purchases you enter yourself. It never makes up orders.</p>
+</div></section>
+
+<section id="product" class="band"><div class="wrap">
+  <h2>Product page</h2>
+  <p>The <strong>Product information</strong> section is built from blocks you can add, remove and reorder: title, price, badges, variant picker, quantity, buy buttons, description, collapsible rows and more.</p>
+  <div class="grid">
+    <div><b>Variant picker</b><span>Buttons, a dropdown or colour swatches. It uses Shopify's colour swatches from your product options when they are set, or the colours in Theme settings › Color swatches.</span></div>
+    <div><b>Subscriptions</b><span>Purchase options appear by themselves when the product has a selling plan from a subscription app.</span></div>
+    <div><b>Pickup availability</b><span>Shows when a variant can be picked up in a store. Set up local pickup in Shopify's shipping settings.</span></div>
+    <div><b>Delivery estimate</b><span>Shows the delivery dates from the business days you set, with an optional same-day dispatch countdown.</span></div>
+    <div><b>Size chart</b><span>Opens a page in a popup. A product's <code>custom.size_chart</code> page metafield overrides the page chosen in the block.</span></div>
+    <div><b>Skin info</b><span>Ingredients, how to use and benefits. Connect metafields for text per product. Tags such as <code>dry-skin</code>, <code>oily-skin</code>, <code>combination-skin</code>, <code>sensitive-skin</code> and <code>normal-skin</code> fill "Best for".</span></div>
+    <div><b>Product bundle</b><span>Customers tick add-on products to buy together. Pick products in the block or with a <code>custom.bundle_products</code> metafield. Prices change only through a discount you set up in Shopify.</span></div>
+    <div><b>Complementary products</b><span>Uses the complementary products you set in Shopify's Search &amp; Discovery app.</span></div>
+    <div><b>Shop Pay installments</b><span>Shown under the price when Shop Pay installments is on in your payment settings.</span></div>
+    <div><b>Media</b><span>Photos, videos and 3D models, with zoom in a full-screen lightbox.</span></div>
+  </div>
+</div></section>
+
+<section id="collection" class="band"><div class="wrap">
+  <h2>Collections and search</h2>
+  <p>Collection and search pages have filters and sorting. Filters come from Shopify's <strong>Search &amp; Discovery</strong> app: install it, then choose filters such as price, availability, product type or skin concern.</p>
+  <p>The search window suggests products, collections and pages as customers type. In the Header section you can add popular searches, quick links and trending products, and turn on recent searches under Theme settings › Search behavior.</p>
+  <h3>Gift finder quiz</h3>
+  <p>Each answer has product tags (comma separated). At the end, the quiz shows the products in the chosen collection that match the most tags. Tag your products to match, for example <code>dry-skin</code>, <code>hydration</code>, <code>everyday</code>.</p>
+</div></section>
+
+<section id="cart" class="band"><div class="wrap">
+  <h2>Cart</h2>
+  <p>Choose a slide-out cart drawer or a full cart page in <em>Theme settings › Cart</em>.</p>
+  <div class="grid">
+    <div><b>Free shipping bar</b><span>Shows how much more the customer needs to spend to get free shipping. Set the amount to match your shipping rates.</span></div>
+    <div><b>Order notes</b><span>Lets customers leave a note with their order.</span></div>
+    <div><b>Gift wrap</b><span>Pick a product (for example "Gift wrap") that customers can add with one tick.</span></div>
+    <div><b>Free gift with purchase</b><span>Adds a gift product when the cart reaches the minimum total. Give the gift product a price of 0 or set up an automatic discount for it.</span></div>
+    <div><b>Free samples</b><span>Customers choose samples from the products you pick, up to the number you allow.</span></div>
+    <div><b>Recommendations</b><span>Shows related products in the cart, with a fallback collection and popular products for an empty cart.</span></div>
+    <div><b>Shipping estimator</b><span>On the cart page, customers enter their country and postal code to see your real shipping rates.</span></div>
+  </div>
+</div></section>
+
+<section id="dark" class="band"><div class="wrap">
+  <h2>Dark mode</h2>
+  <p>Turn it on in <em>Theme settings › Dark mode</em>. Visitors switch with the moon icon in the header, and their choice is remembered on their device. Set the default to light, dark or the visitor's device setting. Upload a light version of your logo under <em>Logo for dark mode</em> if your logo is dark.</p>
+  <p class="note">Custom colours you set inside a section are used in light mode. In dark mode the section follows the dark palette, so text always stays readable.</p>
+</div></section>
+
+<section id="apps" class="band"><div class="wrap">
+  <h2>Apps</h2>
+  <p>Apps that offer app blocks can be added inside the Product information, Featured product, Footer, Blog post, Review wall and UGC gallery sections, or anywhere with the <strong>Apps</strong> section. App embeds (for example a chat widget) are turned on under <em>App embeds</em> in the theme editor.</p>
+  <p>The theme supports Shopify customer accounts, Follow on Shop in the footer, gift card recipients, multiple currencies and languages with Shopify Markets, and selling plans from subscription apps.</p>
+</div></section>
+
+<section id="speed" class="band"><div class="wrap">
+  <h2>Speed and accessibility</h2>
+  <ul>
+    <li>Upload photos at about 2,000 px wide at most. Shopify serves the right size for every screen.</li>
+    <li>Use the <em>Mobile image</em> setting in heroes for a portrait photo on phones.</li>
+    <li>Keep videos short and small, and use only the animations you need.</li>
+    <li>Add alt text to every image in <em>Content › Files</em> or on the product. The theme uses it for screen readers.</li>
+    <li>The theme has a skip-to-content link and visible keyboard focus, and the animations respect the "reduce motion" setting on the visitor's device.</li>
+  </ul>
+</div></section>
+
+<section id="help" class="band"><div class="wrap">
+  <h2>Troubleshooting</h2>
+  <details><summary>The mega menu shows text but no images</summary><p>Check that the Mega menu block's <em>Menu item</em> matches the menu link's name exactly, and that this link has no sub-items in Navigation. Give your collections an image, or add photos to their products.</p></details>
+  <details><summary>A section shows a grey placeholder</summary><p>The section has no photo yet. Click it in the editor and choose an image. Photos from a demo or another store don't come with the theme.</p></details>
+  <details><summary>My changes to the homepage are not saved</summary><p>A page can hold at most 25 sections, including hidden ones. Remove a section you don't use, then save again.</p></details>
+  <details><summary>A video setting is rejected</summary><p>Video settings need a video uploaded to this store's <em>Content › Files</em>. Links to videos on another store or website won't work there.</p></details>
+  <details><summary>Filters don't appear on collection pages</summary><p>Install Shopify's Search &amp; Discovery app and add filters there. Filters show only when products have the values they filter on.</p></details>
+  <details><summary>Colours look different in dark mode</summary><p>Dark mode uses the dark palette in Theme settings › Dark mode. Adjust those colours, or turn dark mode off.</p></details>
+</div></section>
+</main>
+
+<footer id="support" class="band">
+  <div class="wrap">
+    <h2>Support</h2>
+    <p>Questions about the theme? Contact Webblaze.</p>
+    <p>Email: <a href="mailto:hello@webblazesofttech.com">hello@webblazesofttech.com</a></p>
+    <p>Theme guide version 1.0.0, for Wache 1.0.0.</p>
+  </div>
+</footer>
+</body>
+</html>
